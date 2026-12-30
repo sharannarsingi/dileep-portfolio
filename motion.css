@@ -1,0 +1,123 @@
+#avatar.tracking #face{mask-image:radial-gradient(circle at var(--x) var(--y),black 9.5%,transparent 23%)}
+#face{clip-path:none;mask-image:radial-gradient(ellipse 17% 24% at 50% 34%,black 65%,transparent 100%)}
+#face:before{display:none}
+#avatar.tracking #face{clip-path:ellipse(16.4% 24% at 50% 34%)}
+.bands div{padding:0;width:112%;overflow:hidden}
+.bands section,.bands span{display:flex;width:max-content;align-items:center;color:inherit}
+.bands span{justify-content:space-around;min-width:112vw}
+.bands b{font-weight:inherit;word-spacing:.12em}
+.bands i{background:url(spider.svg) center/contain no-repeat;width:2vw;height:2vw}
+.bands div+div i{filter:brightness(0)}
+.bands em{height:4.4vw;width:4.4vw;border-radius:50%;background:url(hero.png) left 18% / 200% 100%;mix-blend-mode:multiply}
+.bands section{animation:run 24s linear infinite}
+.bands div+div section{animation-direction:reverse;animation-duration:19s}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes slidein{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.intro>*{animation:slidein .65s backwards}
+.intro h1{animation-delay:.13s}.intro .actions{animation-delay:.25s}
+.enter{opacity:0;translate:0 34px;transition:opacity .55s var(--delay),translate .75s cubic-bezier(.15,.85,.3,1) var(--delay),background-color .24s,color .24s,border-color .24s,box-shadow .24s,transform .24s}
+.enter.seen{opacity:1;translate:0 0}
+#about figure{position:relative;transform-origin:50% -25%;animation:sway 6s ease-in-out infinite}
+#about figure:before{content:"";width:1px;height:12vw;position:absolute;bottom:100%;left:50%;background:#14172970}
+figure img{filter:grayscale(1);transition:filter .45s}figure:hover img{filter:none}
+#skills,#projects,#contact{isolation:isolate}
+#skills,#projects{padding-block:6vw}
+#skills>small,#projects>small,#skills h2,#projects h2{text-align:center;display:block;margin-inline:auto}
+#skills h2:after,#projects h2:after,#contact h2:after{content:'';display:block;width:48px;height:4px;background:var(--red);margin:18px auto;transform:scaleX(0);transition:transform .6s .35s}
+#skills h2.seen:after,#projects h2.seen:after,#contact h2.seen:after{transform:scaleX(1)}
+.skills{margin-right:9%}.skills div{padding:18px;border-radius:4px}
+.skills div:hover,.skills div:active{background:#c90520;color:white;transform:translateY(-3px);box-shadow:4px 4px var(--ink)}
+.skills div:hover b,.skills div:active b{color:white}
+.cards{margin-left:11%}article:hover{border-color:var(--red)}article:hover h3{color:#bd0d20}
+.actor{position:absolute;pointer-events:none;z-index:2}
+.swing{width:clamp(75px,9vw,165px);top:0;right:4%;translate:0 -90px}
+.rig{transform-origin:50% 0}
+.swing .rig{padding-top:clamp(165px,17vw,290px);position:relative;animation:sway 4.5s ease-in-out infinite}
+.swing .rig:before{content:'';position:absolute;left:50%;top:0;bottom:0;background:var(--ink);width:1.4px;transform-origin:top;transform:scaleY(calc(1 + var(--travel) / 300px))}
+.swing .bodyArt{position:absolute;top:calc(100% + var(--travel));width:100%}
+.swing .bodyArt:before{content:'';position:absolute;bottom:99%;height:75px;left:50%;width:1.4px;background:var(--ink)}
+.actor svg{display:block;width:100%;overflow:visible;filter:drop-shadow(3px 5px 2px #17172a20)}
+.stand{width:clamp(115px,13vw,230px);left:2.7%;top:42%;translate:-55px 50px}
+.stand .rig{transform:translateY(var(--travel))}
+.stand .bodyArt{transform-origin:bottom;animation:breath 3.2s ease-in-out infinite}
+.maskHead,.wave,.fold{transform-box:fill-box;transform-origin:50% 92%}
+.wave{animation:wave 3.2s ease-in-out infinite}
+.maskHead{animation:tilt 5s ease-in-out infinite}
+.fold{animation:breath 3s ease-in-out infinite reverse}
+#contact .rig{padding-top:clamp(110px,10vw,190px);animation-delay:-2.2s}
+#contact .swing{right:9%;width:clamp(95px,11vw,180px)}
+#contact .wave{animation-delay:-1.4s}
+#contact .web{z-index:-1;opacity:.24}
+#contact{min-height:43vw}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes wave{0%,45%,90%,100%{rotate:0deg}57%,79%{rotate:18deg}68%{rotate:-6deg}}
+@keyframes tilt{0%,32%,100%{rotate:0deg}49%,78%{rotate:11deg}}
+@keyframes breath{50%{scale:1.012 .977}}
+@media(max-width:740px){
+.bands span{min-width:170vw}.bands em{width:9vw;height:9vw}.bands i{height:4vw;width:4vw}
+#skills,#projects{padding-block:64px}
+#skills>small,#projects>small,#skills h2,#projects h2{text-align:left;margin-left:0}
+#skills h2:after,#projects h2:after{margin-left:0}
+.cards,.skills{margin:0}
+.swing,#contact .swing{width:54px;right:6%}
+.swing .rig,#contact .rig{padding-top:92px}
+.stand{width:64px;top:18px;left:auto;right:7%}
+.actor{--travel:0px!important}
+#contact{padding-top:82px}#contact .swing{right:5%;width:42px}
+#about figure:before{height:30px}
+#about figure{animation:none}
+#contact h2{font-size:10vw}#contact p{margin-top:52px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.enter{opacity:1;translate:none}.actor{--travel:0px!important}}
+.actor.seen{translate:0 0}
+.swing .rig:before{transform:none;bottom:calc(0px - var(--travel))}
+.swing .bodyArt:before{display:none}
+@media(max-width:740px){#projects h2{margin-bottom:58px}.swing .rig{padding-top:74px}}
+.intro .eyebrow,.intro .actions{animation:none}
+.intro h1{animation:nameIn .55s cubic-bezier(.16,.78,.24,1) both}
+@keyframes nameIn{from{opacity:0;translate:-13vw 0;filter:blur(3px)}to{opacity:1;translate:0;filter:none}}
+.intro .cta{animation:lift .68s .48s cubic-bezier(.19,.8,.22,1) backwards}
+.intro .dark{animation-delay:.62s}
+@keyframes lift{from{translate:0 38px;opacity:0}to{translate:0 0;opacity:1}}
+.hint{animation:lift .45s 1.42s backwards}
+#avatar{animation:focusIn .75s 1.32s backwards}
+@keyframes focusIn{0%{filter:none}40%{filter:drop-shadow(-5px 2px 0 #c704232b) drop-shadow(5px 1px 0 #0a203324)}100%{filter:none}}
+.stand{width:clamp(125px,14vw,213px);top:32%;left:2.4%}
+.stand .bodyArt{aspect-ratio:355/1040;background:url(standing.png) center/contain no-repeat;animation:none}
+.stand .rig{transition:transform .22s ease-out}
+.swing .bodyArt{aspect-ratio:584/859;background:url(suspended.png) center/contain no-repeat}
+.swing .rig{transform-origin:43% 0}
+.swing .rig:before{left:42.9%}
+.swing{width:clamp(98px,12vw,190px);right:2%}
+#contact .swing{width:clamp(118px,15vw,218px);right:6%}
+#contact .rig{animation-duration:5.5s}
+#contact .bodyArt{transform:scaleX(-1)}
+#contact .rig:before{left:57%}
+#contact .rig{transform-origin:57% 0}
+.actor{transition:opacity .5s,translate 1.05s cubic-bezier(.17,.8,.2,1)}
+.stand:not(.seen){translate:0 120px}
+.swing:not(.seen){translate:0 -150px}
+.bands em{border-radius:0;clip-path:polygon(12% 100%,15% 82%,36% 70%,32% 42%,34% 21%,44% 10%,57% 10%,66% 23%,67% 42%,63% 70%,85% 82%,89% 100%)}
+@media(max-width:900px) and (min-width:741px){.stand{left:1%;width:13vw}.skills{margin-right:14%}}
+@media(max-width:740px){
+.stand{width:clamp(66px,20vw,96px);top:12px;right:5%;left:auto}
+#projects{padding-top:76px}
+#projects h2{margin-bottom:120px}
+.swing,#contact .swing{width:18vw;right:3%}
+#skills .rig{padding-top:62px}
+#contact .rig{padding-top:58px}
+#contact .swing{width:15vw}
+}
+@media(prefers-reduced-motion:reduce){.actor:not(.seen){translate:0 0}}
+#contact .bodyArt{transform:none;background:none}
+#contact .bodyArt:after{content:"";position:absolute;inset:0;background:url(suspended.png) center/contain no-repeat;clip-path:polygon(0 0,100% 0,100% 60%,76% 60%,67% 67%,61% 73%,56% 76%,54.8% 82%,58.5% 87%,60% 100%,0 100%)}
+#contact .rig:before{left:42.9%}
+#contact .rig{transform-origin:42.9% 0}
+#contact .farewell{position:absolute;inset:0;z-index:1;overflow:visible;filter:none}
+.elbow{transform-origin:468px 564px;transform:rotate(-9deg)}
+.wrist{transform-origin:0 0}
+.seen .elbow{animation:farewellArm 3.7s ease-in-out infinite}
+.seen .wrist{animation:farewellHand 3.7s ease-in-out infinite}
+@keyframes farewellArm{0%,65%,100%{transform:rotate(-9deg)}12%,36%,60%{transform:rotate(-20deg)}24%,48%{transform:rotate(6deg)}}
+@keyframes farewellHand{0%,65%,100%{transform:rotate(0)}12%,36%,60%{transform:rotate(-14deg)}24%,48%{transform:rotate(19deg)}}
+@media(max-width:740px){#contact .swing{width:19vw;right:6%}#contact .rig{padding-top:36px}#contact h2{font-size:9vw}}
